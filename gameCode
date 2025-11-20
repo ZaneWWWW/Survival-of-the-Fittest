@@ -269,6 +269,7 @@ def finalFight():
     print("The beast falls and lets out one last gasp.")
     time.sleep(7)
     print("\nIt is over.")
+    return "alive"
 
 
 def finalRun():
@@ -287,6 +288,7 @@ def finalRun():
     print("You can't even make a noise. You lay there in agony and disappointment.")
     time.sleep(7)
     print("You have been killed.")
+    return "dead"
 
 def straightBossChoice():
     answer = input("\nWill you help the village 'fight' or will you 'run'? ")

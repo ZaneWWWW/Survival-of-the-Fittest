@@ -1,0 +1,679 @@
+import time
+
+#-------------------------------------------
+# this is my text adventure where its a survival game
+# you are being chased by a creature and you must make decisions where at least one decision is leathal
+
+
+
+#-------------------------------------------
+
+
+
+# Introduction to the game
+def intro():
+    print("As you begin to come to, you find yourself in a warm, dimly lit chamber.")
+    print("Your hands are cut up and you feel a sharp pain in your head.")
+    print("As you look around the chamber for your companions, you begin to remember why you were in this place.")
+    time.sleep(8)
+    print("\nWhen rumor spread of a new apex predator thinning out the local wildlife," \
+    " you and your team were sent on a mission designated\nto explore the region in search of this new threat.")
+    print("After following the stench of a rotting carcass for what feels like an eternity, you realize\nthat you've stumbled all the way down a ravine, in front of a cave.")
+    print("\nAfter a thorough inspection of the carcass, you are able to deduce that the animal was a moose, a large specimen at that.")
+    print("As all seems to be going smoothly during the documentation of events, a large paw swipes at your partner, relieving them of their arm.")
+    time.sleep(12)
+    print("\nShocked by the sudden attack, you turn to face the offender, and you are met with a dreadful sight.\nA massive bear, as wide as a semi truck, with thick blood soaked fur.")
+
+# This is the first decision point in the gamefight
+# Players must choose to 'fight' or 'run'
+def decision1():
+    while True:
+        answer = input("While everybody else begins panicking and preparing to defend themselves, you are forced to make a decision, do I 'fight', or do I 'run'? ")
+        if answer.lower() == "fight":
+            print("\nAfter seeing your team fight valiantly against the beast, you muster up the courage to join them.")
+            print("As you rush towards the oversized bear, you manage to divert its attention away from your crew, egging it to chase after you.")
+            print("You manage to stab the beast once in the shoulder, but it only seems to anger it more.")
+            print("The massive bear stands up on two legs and lets out a deafening roar; you freeze in shock.")
+            print("As you stand trembling in front of the bear, it lunges at you, biting you cleanly in the neck.")
+            print("You have died.")
+            return "dead"
+        elif answer.lower() == "run":
+            print("\nAfter seeing your team fight valiantly against the beast, you realize that you genuinely aren't built like that, and you begin to flee.")
+            print("As you begin running away from the beast, you begin to panic, wondering if you made the right choice.")
+            print("While running around a heavily wooded area, you end up tripping over a tree root, falling to the ground and hitting your head on a rock.")
+            time.sleep(7)
+            print("You've been knocked out.")
+            time.sleep(15)
+            return "alive"
+        else:
+            print("Please choose either 'fight' or 'run'.")
+            
+
+# This is the dialogue that transitions the player to the second decision point
+def transitionToDecision2():
+    print("\nWhile you finish reflecting on the events that led you here, you wince in pain as your head throbs intensely.")
+    print("By now you've examined the chamber, and realized that the bear must have dragged you here after you were knocked out.")
+    print("The den is brutal, but warm. You noticed that there are three tunnels connected to the room you are in.")
+    print("\nThere is a tunnel to your left: From this path, you feel a cooling breeze, and the sound of running water.")
+    time.sleep(7)
+    print("\nThere is a tunnel to your right: From this path, you are able to see the faintest glimmer of light.")
+    time.sleep(7)
+    print("\nFinally, the last tunnel is straight ahead: From this path, you dont see or hear anything at all.")
+    time.sleep(7)
+    print("\nBones riddle the floor below you, and the stench of decay fills the air.")
+    print("The smell is nauseating, but you try to ignore it as best as you can.")
+    print("\n\nAfter a few moments of silence to embrace the pain, you begin to hear a distant scraping noise...")
+    time.sleep(6)
+    print("\nAs the sound grows louder, you begin to panic.")
+
+# This is the method for if the user selects the left tunnel
+def leftTunnel():
+    print("\nYou decide to head towards the tunnel to the left, drawn by the cool breeze.")
+    print("As you make your way through the entrance of the path, you hear a enchoing roar behind you.")
+    print("Because you don't want another encounter with the bear, you decide to sprint through the path and not turn back.")
+    time.sleep(6)
+    print("\nAfter running out of beath, you slow down your pace, and begin to notice your surroundings.")
+    print("You've managed to roam deeper into the cave system, maybe something you didn't wish to do.")
+    leftStoryline()
+    status = leftDecisionPoint()
+    if status == "dead":
+        return "dead"
+    return outside()   # signal next area
+
+# This is the method for if the user selects the right tunnel
+def rightTunnel():
+    print("You decide to head towards the tunnel to the right, drawn by the faint glimmer of light.")
+    print("As you make your way to the entrance of the path, the scraping noise halts.")
+    print("Unnacustomed to the dark path, you take another step forward, when suddenly, a loud shuffling noise beings coming towards you.")
+    print("Before you are able to realize the mistake you've made, the massive bear from earlier rams into you, knocking you back into the chamber")
+    print("You hit the floor finnaly after being thrown, the impact rendering you unable to move.")
+    time.sleep(3)
+    print("The bear trots over to you, almost as if it were mocking you.")
+    print("Within an instant, the bear snaps its jaws around your neck, ending your life.")
+    return "dead"
+
+
+
+#-------------------------------------------------------------
+# this is the logic for the straight path choice
+
+# This is the method for if the user selects the straight tunnel
+def straightTunnel():
+    print("\nYou decide to head towards the tunnel straight ahead, despite the eerie silence.")
+    print("As you walk through the entrance of the path, you cease to hear anything at all, not even the scraping noise from before.")
+    time.sleep(5)
+    print("\nThe silence frightens you, so you begin to sprint without any sense of direction.")
+    print("You come to an abrupt halt as you begin gasping for air.")
+    print("As you catch your breath, you start to analyze your surroundings.")
+    print("\nThis area of the cave is different from the others; the floor is smooth and flat, and the air is cold.")
+    time.sleep(5)
+    print("As you walk futher into the cave, you notice a section of the floor that apprears to be covered in straw and vegitation.")
+    time.sleep(6)
+    print("You now realize what part of the cave you are in; this is where the beast sleeps.")
+    print("\nWhile observing the make shift bedding, you hear heavy, sluggish footsteps approaching you from behind...")
+    time.sleep(4)
+    status = straightDecisionPoint()
+    if status == "dead":
+        return "dead"
+    return newArea()   # signal next area
+
+def straightDecisionPoint():
+    while True:
+        answer = input("As the footsteps get closer, you must make a decision: do you 'hide' in the room, or 'run' away down the tunnel? ")
+        if answer.lower() == "hide":
+            return hide()
+        elif answer.lower() == "run":
+            return runAway()
+        else:
+            print("Please choose 'hide' or 'run'.")
+
+
+def hide():
+    print("\nYou decide to quickly hide from the bear, hoping that it won't notice you.")
+    print("Luckily for you, across the room you see a large rock formation that provides ample cover.")
+    time.sleep(5)
+    print("\nAs you get in position behind the rock, the beast trots into the room, sniffing the air.")
+    print("You cover your mouth to stifle your heavy breathing, in hopes that the bear won't notice your presence.")
+    time.sleep(5)
+    print("\nAfter a few agonizing moments, the bear looses interest and lays down on its bedding, falling asleep.")
+    print("Now is your chance to leave this area of the cave without being noticed.")
+    print("\nYou slowly and quietly make your way past the sleeping beast, careful not to make a sound.")
+    print("You make your way to the pathway infront of you confidently now that you know where the beast is.")
+    print("Every step toward the exit you take is calculated as you don't wish to wake the creature.")
+    time.sleep(5)
+    print("\nEventually, you make it to the tunnels enterance.")
+    print("It's calm, the enterence is almost pulling you in.")
+    print("You begin the trek to the next area...")
+    time.sleep(10)
+    return "alive"
+
+def runAway():
+    print("You decide to take your chances and run away from the bear.")
+    print("As you sprint towards the pathway across the cave, the bear charges into the room, spotting you immediately.")
+    print("Although it is visible that the beast is sluggish, it is still capable of moving faster than you are.")
+    print("You try and outspeed the bear, but it eventually catches you at the exit.")
+    time.sleep(5)
+    print("You have died.")
+    return "dead"
+
+#-------------------------------------------------------------
+# this is the scene for exiting the straight tunnel
+
+def newArea():
+    print("\nYou've finnaly made your way out of the tunnel, and the breeze hits your face.")
+    print("Finnaly, you've found a way out of the cave.")
+    time.sleep(5)
+    print("\nYou have no clue where you are, you didn't see this area from the front of the cave when you first got here.")
+    print("You decide the best course of action is to walk aimlessly until you see something familiar.")
+    time.sleep(5)
+    print("The sun has set, so at this point you don't know where you are.")
+    print("In the distance, you see a bright light illuminating in the woods.")
+    time.sleep(5)
+    status = newAreaDecisionPoint()
+    if status == "dead":
+        return "dead"
+    return straightBossFight()
+
+# when you encounter the campers
+def newAreaDecisionPoint():
+    while True:
+        answer = input("Do you 'check it out' or do you 'keep going' on your way? ")
+        if answer.lower() == "check it out":
+            return checkLight()
+        elif answer.lower() == "keep going":
+            return ignoreLight()
+        else:
+            print("Please choose 'check it out' or 'keep going'.")
+
+
+# how these people are gonna work is that they are more like vengefull spirits, once killed by the bear
+# they help you if you help them and kill you if you dont 
+
+def checkLight():
+    print("\nYou've decided to go and check out the source of the light.")
+    print("You make your way closer to mysterious light while being as silent as possible.")
+    print("As you walk through the trees seperating you and the light, you realize that it is a campfire.")
+    time.sleep(7)
+    print("You look around the campfire and see people.")
+    print("You try and introduce yourself but they just stare at you, almost as if they dont speak.")
+    time.sleep(7)
+    print("\nUpon further inspection, the clothing they have on is odd.")
+    print("They weren't wearing modern clothing, but animal hides strewn together.")
+    print("It's almost hard to even call them people.")
+    print("No words were spoken by any of them, but they notice wounds on you and immediately start taking care of you.")
+    print("Shocked by the random hospitality, you sit down and let them continue bandaging you.")
+    print("\nThey bring you a bowl of soup. You aren't sure whats in it, but you eat it to be nice.")
+    print("It isn't very good, but you dont show it on your face.")
+    return "alive"
+
+def ignoreLight():
+    print("\nYou've decided to ignore the light coming from the woods.")
+    print("You continue on your aimless adventure until you end up kicking something hard.")
+    time.sleep(7)
+    print("You reach down and grab whatever you kicked to analyze it, only to realize that it was a skull. A human skull.")
+    print("You drop it in disgust and you gag a little bit. Why is something like this right here?")
+    print("\nYou hear the sound of twigs snapping, but it doesn't sound far.")
+    print("Because you know of the beast that lives in this area, you being sprinting as fast as you can.")
+    print("\nUnable to see infront of yourself properly, you end up running face first into an extended tree branch.")
+    print("You fall to the ground, unable to breathe or even think straight.")
+    print("You're like a deer in headlights.")
+    print("\nWhile on the floor, struggling to catch your breathe, heavy footsteps approach.")
+    print("The beast has been stalking you for some time, waiting for it's opportunity to strike.")
+    print("\nIt decides to put its paw on your chest.")
+    print("At first, you dont understand. Then it dawns on you: the bear is going to crush you.")
+    print("The beast puts all its weight into its front paws and demolishes your rib cage, crushing almost your whole body.")
+    time.sleep(7)
+    print("\nYou have died.")
+    return "dead"
+
+#-------------------------------------------------------------
+# setup for final scene for straight path
+# group fight against the bear
+
+
+def straightBossFight():
+    print("\nAs people around the camp begin going to sleep, you decide it wouldn't hurt to rest with them for the night.")
+    print("You have fallen asleep...")
+    print("\nYou wake up to shuffling and roaring.")
+    print("You look up and see the massive bear, standing on two feet terrorizing the people.")
+    print("The beast was likely able to track you by scent.")
+    print("Multiple people have spears in their hands, ready to engage the beast. But they might not be enough to stop it.")
+    status = straightBossChoice()
+    if status == "dead":
+        return "dead"
+    return straightEnding()
+
+
+def finalFight():
+    print("\nYou've decided to fight with the people.")
+    print("You grab a spear off of the floor and stand to fight with the others.")
+    print("An overwhelming sense of pride and anxiety run through your body, but its just what you need.")
+    time.sleep(6)
+    print("\nThe bear spots you and roars in your direction. It begins its attack by launching a paw at you.")
+    print("You are able to evade the paw, and stab the bear in the shoulder.")
+    print("It is enraged. It starts to attack people with no remorse, it doesn't just care about you anymore.")
+    time.sleep(6)
+    print("People are getting bit and swiped at left and right, but the beast is too overwhelming.")
+    print("You decide to take things into your own hands, charging the bear with your spear.")
+    print("\nAs you stab the bear in the stomach, the spear gets stuck and you cant move it.")
+    print("While you are still occupied with the spear, the bear howls in pain, and sends a retaliatory paw straight for you.")
+    print("You can only watch as the paw comes towards you, you can't even brace for impact...")
+    time.sleep(12)
+    print("You are saved by a selfless individual who jumps infront of the attack for you.")
+    print("\nYou will never forget that moment.")
+    print("\nThe bear sends a second swipe toward your face, this time the claws catch you across the face.")
+    print("Your face isn't torn to shreds, but you have light wounds that are bleeding profusely.")
+    print("You and all of the others decide its time to end this fight.")
+    time.sleep(8)
+    print("\nEverybody charges the beast at once, overwhelming it with numbers.")
+    print("The beast falls and lets out one last gasp.")
+    time.sleep(7)
+    print("\nIt is over.")
+
+
+def finalRun():
+    print("\nYou decide the best course for survival is to run away.")
+    print("While everybody is occupied with the commotion, you try to slip away from the combat.")
+    print("You are able to get a short distance away from the camp when suddenly, a spear goes flying past you.")
+    time.sleep(8)
+    print("You turn and look to see the people from earlier.")
+    print("There are multiple there with spears in hand, staring at you with contempt.")
+    print("You try and sprint away, but the raining of spears starts.")
+    print("You are able to avoid the first few, but one manages to hit you in the back of the knee, sending you to the ground.")
+    print("On the ground, you lay there in agony and regret, wishing things could've been different.")
+    print("You hear footsteps infront of you, and the horror sets in.")
+    print("They make eye contact with you while standing over your body.")
+    print("With a faces as cold as ice, one of them stabs you through the chest, while another stabs you in the throat.")
+    print("You can't even make a noise. You lay there in agony and disappointment.")
+    time.sleep(7)
+    print("You have been killed.")
+
+def straightBossChoice():
+    answer = input("\nWill you help the village 'fight' or will you 'run'? ")
+    if answer.lower() == "fight":
+        return finalFight()
+    elif answer.lower() == "run":
+        return finalRun()
+    else:
+        print("Please choose 'fight' or 'run'.")
+
+
+
+
+#-------------------------------------------------------------
+# closing scene for the straight path
+
+def straightEnding():
+    print("\nThe beast is finnaly slain, and you have one less problem to take care of.")
+    print("As you turn to look at everybody, you notice that the field is empty.")
+    print("People dont just up and disappear.")
+    time.sleep(7)
+    print("\nAlthough this is confusing to you, you decide to ignore it and be glad that you survived.")
+    print("You go back to the camp ground, and the fire is still lit.")
+    print("Nothing around here makes sense. The evil bear nor the dissapearing people.")
+    print("You're still stuck in the forest, so you must make a decision.")
+    status = straightFinalDecision()
+
+def straightFinalStay():
+    print("\nYou decided to stay in place an wait to see if somebody will save you.")
+    print("Since the bear is gone, you believe that the danger is gone.")
+    print("You lay your head down and decide to fall asleep by the fire...")
+    time.sleep(8)
+    print("You are awoken by the sound of a helicopter landing near you.")
+    print("They must have been able to see the smoke from your campfire.")
+    print("As you make your way over to the heli, you notice that your companies name is on the side.")
+    print("You cant feel any happier to be safe.")
+    print("\nYou win!")
+    return "alive"
+
+def straightFinalLeave():
+    print("\nYou decided that you should leave and try to find your own way out.")
+    print("As you walk through the forest, the sun begins to peek over the mountain infront of you.")
+    print("Finally, some lighting.")
+    print("After walking for some time, you being to hear noises, familiar noises.")
+    time.sleep(7)
+    print("\nYou pass through some trees and spot a road! Bustling with traffic.")
+    print("Who would've thought finding a road in the Appalachian Mountains would be so hard.")
+    print("\nYou put your thumb up in hopes to hitchhike home.")
+    print("And you are eventually picked up by a truck driver.")
+    return "alive"
+
+def straightFinalDecision():
+    answer = input("\nWill you 'stay' where you are or will you 'leave' and try and find you own way out? ")
+    if answer == "stay":
+        return straightFinalStay()
+    elif answer == "leave":
+        return straightFinalLeave()
+    else:
+        print("Please choose 'stay' or 'leave'.")
+
+
+
+#-------------------------------------------------------------
+# this is my second decision block
+# its a little out of place but it works
+
+def decision2():
+    while True:
+        answer = input("As danger approaches, you must make a decision: do you go the 'left tunnel', the 'right tunnel', or the 'straight tunnel'? ")
+        if answer.lower() == "left tunnel":
+            return leftTunnel()  
+        elif answer.lower() == "right tunnel":
+            return rightTunnel()
+        elif answer.lower() == "straight tunnel":
+            return straightTunnel()
+        else:
+            print("Please choose 'left tunnel', 'right tunnel', or 'straight tunnel'.")
+
+#-------------------------------------------------------------
+
+
+print("\n")
+
+
+# left tunnel storyline
+# its gonna get a little bit messy down here sorry
+# this section contains elements for the left tunnel storyline
+#-------------------------------------------------------------
+def leftStoryline():
+    print("\nThe cave is magnificent, with a river flowing through the middle and small creatures roaming about.")
+    print("You begin to traverse your new surroundings in hope that you can find a way out.")
+    print("\nAs you make your way along the riverbank, you cant help but begin to feel hopeful.")
+    print("Maybe things aren't so bad after all.")
+    print("You decide to make a find a nice spot to rest for a bit.")
+    print("You have drifted asleep...")
+    time.sleep(7.5)
+    print("\n\n")
+    print("You are abruptly woken up by the sounds an animal in distress.")
+
+
+def ignore():
+    print("After hearing the sound of an animal in distress, you decide to ignore it and continue on your way.")
+    print("\nBy ignoring the sound, you are able to flee the area before you were noticed.")
+    print("You decide its time to leave this area of the cave while you still have energy.")
+    time.sleep(5)
+    print("\nYou've made you way to the exit path of this cave.")
+    print("You stare at the tunnel with hope, as you see light and hear birds chirping.")
+    print("Maybe you're almost out of this nightmare.\n")
+    time.sleep(10)
+    return "alive"
+
+
+def investigate():
+    print("You've decided to investigate the sound.")
+    print("You creep toward the source of the noise, trying your hardest to be inconspicuous.")
+    time.sleep(5)
+    print("\nAs you approach a bend in the river, you see the beast from earlier, mauling a smaller animal.")
+    print("Its as though no ammount of food will ever satisfy this creature.")
+    print("\nAs you watch the bear, it glances toward your direction, and you freeze.")
+    time.sleep(3)
+    print("You try your hardest not to breathe and pray that the bear hasn't noticed you.")
+    time.sleep(3)
+    print("Luckily for you, the bear doesn't notice you and continues to feast on its prey.")
+    print("\nYou decide to take this opportunity to leave as calmy and silently as possible.")
+    print("After getting to a safe enough distance, you sprint towards what you belive is the exit of the cave.")
+    print("You don't even stop to acknowledge the feautres of the path, in fear that the beast will get to you...")
+    time.sleep(10)
+    return "alive"
+
+def leftDecisionPoint():
+    while True:
+        answer = input("\nDo you wish to 'investigate' the sound, or 'ignore' it and continue on your way? ")
+        if answer.lower() == "investigate":
+            return investigate()
+        elif answer.lower() == "ignore":
+            return ignore()
+        else:
+            print("Please choose 'investigate' or 'ignore'.")
+
+#-------------------------------------------------------------
+
+
+#-------------------------------------------------------------
+#this is the section for after escaping from the left tunnel
+
+
+def outside():
+    print("As you make your way through the path, the light grows brighter.")
+    print("How long has it been since you've seen the sun? It feels like forever.")
+    print("\nYou realize that now isn't the time to bask in the beauty of the outside.")
+    status = outsideDecisionPoint()
+    if status == "dead":
+        return "dead"
+    return leftBossFight()
+
+
+def outsideDecisionPoint():
+    while True:
+        answer = input("Do you 'wait' and see if HQ sends in backup, or do you 'walk' until you find something? ")
+        if answer.lower() == "wait":
+            return waitOption()
+        elif answer.lower() == "walk":
+            return walkOption()
+        else:
+            print("Please choose 'wait' or 'walk'.")
+
+
+
+def waitOption():
+    print("\nYou decide it's best to wait it out and see if HQ will send in some support.")
+    print("They must be getting suspicious that no reports have been made to them yet...")
+    time.sleep(5)
+    print("\nYou belive that the best course of action is to wait for support.")
+    print("You find a nice place to sit down.")
+    time.sleep(8)
+    print("You're unsure how long you have been waiting for, but you notice the sun has almost fully set.")
+    print("As the time escapes you, your anxiety grows, why has nobody came and saved you yet?")
+    time.sleep(5)
+    print("\nYou feel yourself fading in and out of consciousness, unable to take control over your body.")
+    print("Maybe the head injury from earlier was more severe than you thought...")
+    time.sleep(7)
+    print("Unable to fight it any longer, you fade into darkness.")
+    print("You have died.")
+    return "dead"
+
+
+def walkOption():
+    print("\nYou decide it's best to walk and try to find your way back.")
+    print("Along your walk, you stumble into a familar area: the enterence of the cave.")
+    print("This is where you split up from your teammates.")
+    time.sleep(5)
+    print("\nYou glance around the area, in hopes of finding a survivor.")
+    print("But the area is dead silent.")
+    print("You find uniforms like the one you are wearing in ribbons, and equiptment scattered accross the ground.")
+    print("Blood stains the leaves and enterance to the cave.")
+    print("\nYou don't even want to look anymore, the grotesque site of mangled remains is too much to handle.")
+    time.sleep(6)
+    print("\nYou continue on your way, oblivious to the eyes watching your every move...")
+    time.sleep(10)
+    return "alive"
+
+
+#-------------------------------------------------------------
+# this is the setup for the final choices in the left path
+# solo fight against the bear
+
+def leftBossFight():
+    print("\nAs you move through a densely wooded forest, your head begins pounding.")
+    print("You haven't eaten well and your anxiety has been through the roof.")
+    print("Hopefully your boss will give you some time off, if you get back safe.")
+    time.sleep(7)
+    print("\nThe sun is almost fully set now, but luckily you made it out of the forest.")
+    print("You survey the area; the land is flat, the sun is still visible, and there is a cliff a little off in the distance.")
+    print("You decide that this is the ideal location for a quick rest.")
+    time.sleep(12)
+    print("\nAs you watch the stars pour into the sky as it gets darker, you hear a rumbling coming from the woods behind you.")
+    print("You knew eventually that the beast would be back, but not this soon.")
+    print("\nYour hands begin sweating, and your heartbeat quickens.")
+    time.sleep(8)
+    print("\nFrom the dark forest emerges the bear.")
+    print("It's still groggy like earlier, almost as if it had too much to eat...")
+    print("The beast is also heaving, as if it were in pain...")
+    status = leftFinalDecision()
+    if status == "dead":
+        return "dead"
+    return leftFinalEnding()
+
+def leftFinalDeath():
+    print("\nYou decided that the highest chances for you to survive are to run.")
+    print("The bear looks like it can't move too well, so you sprint as hard as you can to the other side of forest.")
+    print("It chases you, but not as fast as it should be able to. It doesn't even catch you.")
+    print("You move like you're running on air, nothing can stop you.")
+    print("But now you've got a problem: it's dark and you don't know where you are.")
+    time.sleep(10)
+    print("\nYou begin to feel alone, and like you have eyes on you from all around.")
+    print("The sound of twigs snapping catches your ear, and you're horrified.")
+    print("You are unable to locate which direction the noises are coming from.")
+    time.sleep(7)
+    print("\nYou can hear the sound of sniffing, and loud, heavy footsteps crunching on leaves.")
+    print("You are unable to stand, your body is too frightened, so you cover your mouth and eyes and sit beneath a tree.")
+    print("All goes quiet. You can only hear your thoughts and your heartbeat.")
+    print("You feel warm, slimy substance start pouring onto your head, followed by a wafting stench.")
+    print("\nYou raise your hands, and open your eyes.")
+    time.sleep(7)
+    print("The beast has found you.")
+    print("It opens its jaws and snaps at your neck without a moments hesitation.")
+    time.sleep(6)
+    print("You have died.")
+    return "dead"
+
+def leftFinalLife():
+    print("\nYou decided that you are going to stand your ground and fight.")
+    print("You are still scared, but what else do you have to lose.")
+    time.sleep(5)
+    print("\nThe bear initiates eye-contact with you.")
+    print("Their gaze is feral, and it seems almost distant.")
+    print("You wonder if the beast even knows what its doing to itself.")
+    time.sleep(5)
+    print("\nIt lets out a quick yet vicious roar, and charges at you.")
+    print("You're able to avoid the charge from the beast, and you manage to poke your finger through one of its eyes.")
+    print("The bear is infuriated. It swipes one of its massive paws at you, sending you flying towards the woods.")
+    time.sleep(7)
+    print("\nThe beast sinks its teeth into your leg, and begins dragging your body into the darkness.")
+    time.sleep(7)
+    print("\nThankfully, the swipe wasn't enough to knock you out.")
+    print("You wince in pain as the bears teeth sink deeper and deeper into your flesh.")
+    print("Out of pure spite, you jam your fingers into both of the bears eye sockets, blinding it. ")
+    print("The creature wails in pain and lets you free.")
+    print("\nYou climb onto the back of the creature and hold on like it was a bull at the rodeo.")
+    print("As the two of you fight, the bear is disoriented, and drags the both of you out of the wooded area.")
+    print("The beast stumbles all the way to the cliffs edge with you on its back, and falls...")
+    time.sleep(10)
+    print("Luckily for you, you had already surveyed the cliff earlier and knew when to leap off the beast.")
+    time.sleep(5)
+    print("You've successfully evaded the bear.")
+    return "alive"
+
+def leftFinalDecision():
+    while True:
+        answer = input("You must decide now. Do you 'run' away or do you 'fight'?")
+        if answer == "fight":
+            return leftFinalLife()
+        elif answer == "run":
+            return leftFinalDeath()
+        else:
+            print("Please choose 'fight' or 'run'.")
+
+
+
+#-------------------------------------------------------------
+
+#-------------------------------------------------------------
+# ending of the left story
+def leftFinalEnding():
+    print("The battle with the beast is over.")
+    print("Your new wounds ache, and your head continues to pound.")
+    print("\nYou wonder if your teammates would be proud of you.")
+    time.sleep(8)
+    print("\nYou realize though that you are still stuck in the middle of nowhere.")
+    print("After the attacks you sustained, you realized you may not last much longer.")
+    print("You begin to wonder if anyone at HQ noticed that you and your group were missing.")
+    status = leftClosingDecision()
+    if status == "dead":
+        return "dead"
+    return "alive"
+
+def leftEndingStay():
+    print("\nYou decided to stay and see if you will be saved.")
+    print("After finding a nice spot to prop yourself up, you realize that you lost more blood than you thought.")
+    print("As time goes by, you begin to fall asleep, but you know that sleep in this situation means death.")
+    time.sleep(6)
+    print("You can't hold on much longer. You begin closing your eyes, accepting what happened to you.")
+    print("You start to remember your teammates, and regret not fighting and going down with them...")
+    time.sleep(7)  
+    print("As your eyes shut, beams of light shine in your face, forcing you to open your eyes.")
+    print("As you look up, the sound of helicopter blades slicing the air kills the silence.")
+    print("\nA glimmer of hope.")
+    time.sleep(7)
+    print("You are spotted by the helicopter, and it does an emergency landing in the open field.")
+    print("The helicopter bears the name of the company you work for.")
+    print("Finally, the calvary has arrived.")
+    print("You are finnaly rescued, and safe.")
+    time.sleep(6)
+    print("\nYou win!")
+    return "alive"
+
+def leftEndingLeave():
+    print("\nYou decide to leave the area and keep moving forward.")
+    print("Although your body is trying to give up on you, your mind keeps you moving forward.")
+    print("You don't get very far though, as you collapse face-first into the ground.")
+    time.sleep(7)
+    print("\nYou dont have the strength to move another inch.")
+    print("As your blood spills onto the grass, you being to remember your teammates.")
+    print("You feel sad for their losses, and wish you stayed with them to fight.")
+    print("Consciousness starts slipping away from you, which you know at this point is a death wish.")
+    print("But you cannot fight it. Your eyes slowly start to shut.")
+    time.sleep(7)
+    print("Your death is cut short though, as a loud noise starts coming your way.")
+    print("As you look up, the sound of helicopter blades slicing the air kills the silence.")
+    print("\nA glimmer of hope.")
+    time.sleep(7)
+    print("You are spotted by the helicopter, and it does an emergency landing in the open field.")
+    print("The helicopter bears the name of the company you work for.")
+    print("Finally, the calvary has arrived.")
+    print("You are finnaly rescued, and safe.")
+    time.sleep(6)
+    print("\nYou win!")
+    return "alive"
+
+def leftClosingDecision():
+    while True:
+        answer = input("Will you 'stay' and see if help will come or 'leave' and try to find your way out? ")
+        if answer == "stay":
+            return leftEndingStay()
+        elif answer == "leave":
+            return leftEndingLeave()
+        else:
+            print("Please choose 'stay' or 'leave'.")
+
+
+
+#-------------------------------------------------------------
+
+
+#-------------------------------------------------------------
+#important stuff
+# game loop
+def playGame():
+    intro()
+    status = decision1()
+    if status == "dead":
+        return "dead"
+
+    transitionToDecision2()
+    status = decision2()
+    return status   # decision2 already returns "alive" or "dead"
+
+    # Right tunnel already returns "dead", so no extra handling needed
+
+# play loop
+while True:
+    result = playGame()
+    if result == "dead":
+        again = input("\nYou died. Play again? (yes/no): ")
+    else:
+        again = input("\nYou survived this far! Play again? (yes/no): ")
+
+    if again.lower() != "yes":
+        print("\nThanks for playing!")
+        break
